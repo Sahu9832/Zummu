@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For Zumaina ❤️</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+            overflow-x: hidden;
+            color: white;
+        }
+
+        section {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 20px;
+        }
+
+        h1 {
+            font-size: 45px;
+            margin-bottom: 20px;
+        }
+
+        p {
+            font-size: 22px;
+            max-width: 800px;
+            line-height: 1.8;
+        }
+
+        button {
+            margin-top: 30px;
+            padding: 15px 35px;
+            font-size: 20px;
+            border: none;
+            border-radius: 40px;
+            background: #fff;
+            color: #ff2d55;
+            cursor: pointer;
+            font-weight: bold;
+            transition: .4s;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+        }
+
+        .heart {
+            position: fixed;
+            color: red;
+            font-size: 22px;
+            animation: fall linear infinite;
+        }
+
+        @keyframes fall {
+            0% {
+                transform: translateY(-10vh);
+                opacity: 1;
+            }
+
+            100% {
+                transform: translateY(110vh);
+                opacity: 0;
+            }
+        }
+
+        #yesBtn {
+            background: #00c853;
+            color: white;
+        }
+
+        #noBtn {
+            background: #d50000;
+            color: white;
+            position: absolute;
+        }
+    </style>
+</head>
+
+<body>
+
+    <section>
+        <h1>❤️ Welcome Zumaina ❤️</h1>
+        <p>This website is specially made for the most beautiful person in my life.</p>
+        <button onclick="next(1)">Start</button>
+    </section>
+
+    <section>
+        <h1>You Are Special 🌸</h1>
+        <p>
+            Your smile makes my day brighter.<br>
+            Your kindness inspires me.<br>
+            Your presence makes everything beautiful.
+        </p>
+        <button onclick="next(2)">Next</button>
+    </section>
+
+    <section>
+        <h1>A Small Message 💖</h1>
+        <p>
+            I may not be perfect,<br>
+            but my feelings for you are genuine.<br>
+            Every moment with you feels precious.
+        </p>
+        <button onclick="next(3)">Next</button>
+    </section>
+
+    <section>
+        <h1>Some Shayari ✨</h1>
+
+        <p>
+            "Har dua mein tera naam aaye,<br>
+            Har khushi tere paas aaye.<br>
+            Bas itni si khwahish hai meri,<br>
+            Tu hamesha meri zindagi mein muskuraye."
+        </p>
+
+        <button onclick="next(4)">Next</button>
+    </section>
+
+    <section>
+        <h1>My Promise 🤍</h1>
+
+        <p>
+            I don't promise a perfect life.<br>
+            But I promise to stand beside you,<br>
+            respect you,<br>
+            support you,<br>
+            and never stop caring for you.
+        </p>
+
+        <button onclick="next(5)">Next</button>
+    </section>
+
+    <section style="position:relative;">
+        <h1>💍 Will You Be Mine, Zumaina? 💍</h1>
+
+        <p>
+            No matter what your answer is,<br>
+            I will always respect you.
+        </p>
+
+        <button id="yesBtn" onclick="yes()">YES ❤️</button>
+
+        <button id="noBtn" onmouseover="moveNo()">NO 😅</button>
+
+        <h2 id="result" style="margin-top:90px;"></h2>
+
+    </section>
+
+    <script>
+
+        function next(n) {
+            document.querySelectorAll("section")[n].scrollIntoView({
+                behavior: "smooth"
+            });
+        }
+
+        function yes() {
+            document.getElementById("result").innerHTML =
+                "❤️ Thank You! You Made My Day ❤️";
+            confetti();
+        }
+
+        function moveNo() {
+            let btn = document.getElementById("noBtn");
+            btn.style.left = Math.random() * 80 + "%";
+            btn.style.top = Math.random() * 80 + "%";
+        }
+
+        function heart() {
+            let h = document.createElement("div");
+            h.className = "heart";
+            h.innerHTML = "❤";
+            h.style.left = Math.random() * 100 + "vw";
+            h.style.animationDuration = (Math.random() * 3 + 2) + "s";
+            document.body.appendChild(h);
+
+            setTimeout(() => {
+                h.remove();
+            }, 5000);
+        }
+        setInterval(heart, 250);
+
+        function confetti() {
+            for (let i = 0; i < 200; i++) {
+                setTimeout(heart, i * 20);
+            }
+        }
+
+    </script>
+
+</body>
+
+</html>
